@@ -11,6 +11,7 @@ import time
 import logging
 
 
+
 class BaseScraper(ABC):
     """Базовый класс для скраперов новостных сайтов"""
     

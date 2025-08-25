@@ -21,6 +21,8 @@ sys.path.append(str(Path(__file__).parent / 'src'))
 from PyQt6.QtWidgets import QApplication
 from PyQt6.QtCore import Qt
 from PyQt6.QtGui import QIcon
+from src.scraping.news_scraper import NewsScraper
+
 
 from src.gui.main_window import MainWindow
 from src.utils.logger import setup_logger
@@ -28,13 +30,20 @@ from src.utils.config_manager import ConfigManager
 from src.database.database_manager import DatabaseManager
 
 
+
+scraper = NewsScraper(headless=True)
+news = scraper.search_google_webnews("tg gifts", limit=5)
+scraper.close()
+
+for n in news:
+    print(n["title"], "→", n["url"])
+
 def main():
     """Главная функция запуска приложения"""
     
     # Настройка логирования
-    setup_logger()
-    logger = logging.getLogger(__name__)
-    logger.info("Запуск News Aggregator")
+    logger = setup_logger(__name__)
+    logger.info("Приложение запущено")
     
     # Создание приложения PyQt
     app = QApplication(sys.argv)

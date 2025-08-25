@@ -1,5 +1,6 @@
 # Core dependencies
 PyQt6>=6.4.0
+PyYAML
 selenium>=4.15.0
 requests>=2.31.0
 beautifulsoup4>=4.12.0
